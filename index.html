@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon Virtual Card</title>
+    <style>
+        :root {
+            --primary-bg: #fdfcf0;
+            --accent-color: #ff8fab;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            background-color: #ffe5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Book Container */
+        .book {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            transition: transform 0.5s;
+            perspective: 1500px;
+        }
+
+        /* Individual Page Styling */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--primary-bg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #a10000b1;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            background-color: #fff;
+        }
+
+        /* Graphics & Design Elements */
+        .icon { font-size: 60px; margin-bottom: 20px; }
+        h1 { color: var(--accent-color); margin: 10px 0; }
+        p { color: var(--text-color); line-height: 1.6; font-style: italic; }
+
+        /* Page Flipping Logic */
+        .p1 { z-index: 3; }
+        .p2 { z-index: 2; }
+        .p3 { z-index: 1; cursor: default; }
+
+        .flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Decorative Borders */
+        .border-inner {
+            border: 2px dashed var(--accent-color);
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -40px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book">
+        <div class="page p1" id="p1" onclick="flip(1)">
+            <div class="front">
+                <div class="border-inner">
+                    <div class="icon">❤️</div>
+                    <h1>Get Well Soon</h1>
+                    <p>A little note to brighten your day my idiot...</p>
+                    <small style="margin-top: 20px;">(Click to open)</small>
+                </div>
+            </div>
+            <div class="back">
+                <div class="border-inner">
+                    <div class="icon">🌼🌞🌻</div>
+                    <p>Sending you sunshine to brighten your morning and warm your soul</p>
+                    <p>May god showers a lot of blessings and good health to you</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page p2" id="p2" onclick="flip(2)">
+            <div class="front">
+                <div class="border-inner">
+                    <div class="icon">💊🩺🏥</div>
+                    <h3>Rest & Recover my sweetheart</h3>
+                    <p>To my strongest Dr. who is fighting with this silly fever from last 2-3 days..Hope you recover soon my Love.</p>
+                </div>
+            </div>
+            <div class="back">
+                <div class="border-inner">
+                    <div class="icon">😘💋</div>
+                    <p>A 1000x of kisses and love to u my bewakoof...jaldi thik ho jaiye</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page p3">
+            <div class="front">
+                <div class="border-inner">
+                    <div class="icon">😇</div>
+                    <h3>Warmest Wishes</h3>
+                    <p>Can't wait to see your smile back in action...Sending you hugs and healing energy!</p>
+                    <p>And..and..and....missing you my Love!! Come soon..</p>
+                    <p><strong>With Love, <br> Your pyari bandariya</strong></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instruction">Click the pages to turn them</div>
+    </div>
+
+    <script>
+        function flip(pageNum) {
+            const page = document.getElementById('p' + pageNum);
+            page.classList.toggle('flipped');
+            
+            // Adjust z-index after flip to allow clicking the page beneath
+            if (page.classList.contains('flipped')) {
+                setTimeout(() => {
+                    page.style.zIndex = pageNum;
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    page.style.zIndex = 4 - pageNum;
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
